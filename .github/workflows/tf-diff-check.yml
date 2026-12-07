@@ -15,23 +15,20 @@ on:
 jobs:
   tf-checks-fifo-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/fifo/'
+      terraform_directory: './examples/fifo/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-standard-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/standard/'
+      terraform_directory: './examples/standard/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
-  
+    secrets: inherit
       
